@@ -1,0 +1,19 @@
+@startuml
+
+    package "User" {
+        class User
+        class Role
+        class Team
+        class TeamMembership
+    }
+    package "Task" {
+        class Project
+        class Task
+        class Tag
+        class TaskComment
+        class TaskHistory
+    }
+    package "Notification" {
+        class Notification
+    }
+@enduml
