@@ -1,0 +1,96 @@
+@startuml
+entity "User" as user {
+  *id : Long
+  --
+  name : varchar
+  email : varchar
+  password : varchar
+  status : varchar
+}
+
+entity "Role" as role {
+  *id : Long
+  --
+  name : varchar
+}
+
+entity "Team" as team {
+  *id : Long
+  --
+  name : varchar
+  description : varchar
+}
+
+entity "TeamMembership" as membership {
+  *id : Long
+  --
+  teamRole : varchar
+  userId : Long
+  teamId : Long
+}
+
+entity "Project" as project {
+  *id : Long
+  --
+  name : varchar
+  description : varchar
+  startDate : date
+  endDate : date
+  teamId : Long
+}
+
+entity "Task" as task {
+  *id : Long
+  --
+  title : varchar
+  description : text
+  status : varchar
+  priority : varchar
+  dueDate : date
+  projectId : Long
+}
+
+entity "Tag" as tag {
+  *id : Long
+  --
+  name : varchar
+  color : varchar
+}
+
+entity "TaskComment" as comment {
+  *id : Long
+  --
+  text : text
+  date : datetime
+  taskId : Long
+  userId : Long
+}
+
+entity "Notification" as notification {
+  *id : Long
+  --
+  message : text
+  status : varchar
+  date : datetime
+  userId : Long
+}
+
+entity "TaskHistory" as history {
+  *id : Long
+  --
+  action : varchar
+  date : datetime
+  taskId : Long
+  userId : Long
+}
+
+user ||--o{ membership : has
+team ||--o{ membership : includes
+team ||--o{ project : owns
+project ||--o{ task : contains
+task ||--o{ comment : has
+task ||--o{ history : logs
+user ||--o{ comment : writes
+user ||--o{ notification : receives
+task }o--o{ tag : labeled
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+actor User
+participant "TaskController" as Controller
+participant "TaskService" as Service
+participant "TaskRepository" as Repository
+participant "NotificationService" as Notification
+
+User -> Controller: POST /projects/{id}/tasks
+Controller -> Service: createTask(taskData)
+Service -> Repository: save(task)
+Repository --> Service: savedTask
+Service -> Notification: sendNotification(savedTask)
+Notification --> Service: confirmation
+Service --> Controller: savedTask
+Controller --> User: 201 Created (task)
+@enduml
+
