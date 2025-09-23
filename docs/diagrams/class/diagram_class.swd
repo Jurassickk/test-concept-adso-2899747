@@ -1,0 +1,77 @@
+@startuml
+class User {
+    +id: Long
+    +name: String
+    +email: String
+    +password: String
+    +status: UserStatus
+}
+
+class Role {
+    +id: Long
+    +name: String
+}
+
+class Team {
+    +id: Long
+    +name: String
+    +description: String
+}
+
+class TeamMembership {
+    +id: Long
+    +teamRole: String
+}
+
+class Project {
+    +id: Long
+    +name: String
+    +description: String
+    +startDate: Date
+    +endDate: Date
+}
+
+class Task {
+    +id: Long
+    +title: String
+    +description: String
+    +status: TaskStatus
+    +priority: Priority
+    +dueDate: Date
+}
+
+class Tag {
+    +id: Long
+    +name: String
+    +color: String
+}
+
+class TaskComment {
+    +id: Long
+    +text: String
+    +date: Date
+}
+
+class Notification {
+    +id: Long
+    +message: String
+    +status: NotificationStatus
+    +date: Date
+}
+
+class TaskHistory {
+    +id: Long
+    +action: String
+    +date: Date
+}
+
+User "1" -- "*" TeamMembership
+Team "1" -- "*" TeamMembership
+Team "1" -- "*" Project
+Project "1" -- "*" Task
+Task "*" -- "*" Tag
+Task "1" -- "*" TaskComment
+Task "1" -- "*" TaskHistory
+User "1" -- "*" Notification
+User "1" -- "*" TaskComment
+@enduml
