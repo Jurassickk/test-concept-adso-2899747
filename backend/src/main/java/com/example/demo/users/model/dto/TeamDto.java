@@ -1,4 +1,12 @@
 package com.example.demo.users.model.dto;
 
-public class TeamDto {
+import com.example.demo.shared.BaseDto;
+import lombok.Data;
+
+@Data
+public class TeamDto extends BaseDto {
+
+    private String name;
+    private String description;
+
 }

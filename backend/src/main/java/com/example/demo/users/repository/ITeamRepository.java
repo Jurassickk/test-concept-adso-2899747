@@ -1,4 +1,7 @@
 package com.example.demo.users.repository;
 
-public interface ITeamRepository {
+import com.example.demo.shared.IRepository;
+import com.example.demo.users.model.entity.Team;
+
+public interface ITeamRepository extends IRepository<Team, Long> {
 }

@@ -1,4 +1,9 @@
 package com.example.demo.shared;
 
-public class BaseDto {
+import lombok.Data;
+
+@Data
+public abstract class BaseDto {
+
+    private Long id;
 }
