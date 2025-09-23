@@ -1,13 +1,13 @@
 package com.example.demo.notifications.model.dto;
 
-public class NotificationDto {
-    private Long id;
+import com.example.demo.shared.BaseDto;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+@Data
+@EqualsAndHashCode(callSuper = true)
+public class NotificationDto extends BaseDto {
     private String message;
-    // Agrega otros campos relevantes
-
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-
-    public String getMessage() { return message; }
-    public void setMessage(String message) { this.message = message; }
+    private String status;
+    private Long userId;
 }
